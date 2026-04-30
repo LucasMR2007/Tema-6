@@ -1,96 +1,124 @@
 package ejercicios;
 
+import java.util.Objects;
 
-public class Fecha {
+public class Fecha  {
 
-	private int dia;
-	private int mes;
-	private int annio;
+    private int dia;
+    private int mes;
+    private int anio;
 
-	public Fecha() {
-		super();
-		this.dia = dia;
-		this.mes = mes;
-		this.annio = annio;
-	}
 
-	public int getDia() {
-		return dia;
-	}
+    public Fecha(int dia, int mes, int anio) {
+        if (fechaValida(dia, mes, anio)) {
+            this.dia = dia;
+            this.mes = mes;
+            this.anio = anio;
+        } 
+    }
 
-	public void setDia(int dia) {
-		this.dia = dia;
-	}
 
-	public int getMes() {
-		return mes;
-	}
+    private boolean esBisiesto(int anio) {
+        return anio % 4 == 0;
+    }
 
-	public void setMes(int mes) {
-		this.mes = mes;
-	}
 
-	public int getAnnio() {
-		return annio;
-	}
+    private int diasMes(int mes, int anio) {
+        switch (mes) {
+            case 1: case 3: case 5: case 7: case 8: case 10: case 12:
+                return 31;
+            case 4: case 6: case 9: case 11:
+                return 30;
+            case 2:
+                return esBisiesto(anio) ? 29 : 28;
+            default:
+                return -1;
+        }
+    }
 
-	public void setAnnio(int annio) {
-		this.annio = annio;
-	}
 
-	public void comprobarnumeroDiaMes(int dia, int mes, int annio) {
-		switch (mes) {
-		case 1, 3, 5, 7, 8, 10, 12:
-			if(dia>31 || dia<1) {
-				System.out.println("El dia no es correcto");
-			} else {
-				System.out.println("El dia es correcto");
-			}
-			break;
-		case 4, 6, 9, 11:
-			if(dia>30 || dia<1) {
-				System.out.println("El dia no es correcto");
-			} else {
-				System.out.println("El dia es correcto");
-			}
+    private boolean fechaValida(int dia, int mes, int anio) {
+        if (anio < 0 || mes < 1 || mes > 12) return false;
+        int dias = diasMes(mes, anio);
+        return dia >= 1 && dia <= dias;
+    }
 
-			break;
-		case 2:
-			if(annio % 4 == 0) {
-				
-				if(dia>29 || dia < 1) {
-					System.out.println("El dia no es correcto");
-				} else {
-					System.out.println("El dia es correcto");
-				}
-			} else {
-				
-				if(dia > 28 || dia < 1) {
-					System.out.println("El dia no es correcto");
-				} else {
-					System.out.println("El dia es correcto");
-				}
-			}
-			
+   
+    public void incrementarAnio() {
+        if (fechaValida(dia, mes, anio + 1)) {
+            anio++;
+        }
+    }
 
-			break;
 
-		default:
-			break;
-		}
-	}
-	
-	public void incrementarAnnio (int annio) {
-		annio +=annio;
-	}
-	
-	public void imprimirFecha() {
-		
-	}
+    public void incrementarMes() {
+        int nuevoMes = mes + 1;
+        int nuevoAnio = anio;
+
+        if (nuevoMes > 12) {
+            nuevoMes = 1;
+            nuevoAnio++;
+        }
+
+        if (fechaValida(dia, nuevoMes, nuevoAnio)) {
+            mes = nuevoMes;
+            anio = nuevoAnio;
+        } else {
+            dia = diasMes(nuevoMes, nuevoAnio);
+            mes = nuevoMes;
+            anio = nuevoAnio;
+        }
+    }
+
+
+    public void incrementarDia() {
+        dia++;
+        if (dia > diasMes(mes, anio)) {
+            dia = 1;
+            mes++;
+            if (mes > 12) {
+                mes = 1;
+                anio++;
+            }
+        }
+    }
+
+  
+    public void setDia(int dia) {
+        if (fechaValida(dia, this.mes, this.anio)) {
+            this.dia = dia;
+        } else {
+            throw new IllegalArgumentException("Día no válido");
+        }
+    }
+
+    public void setMes(int mes) {
+        if (fechaValida(this.dia, mes, this.anio)) {
+            this.mes = mes;
+        }
+    }
+
+    public void setAnio(int anio) {
+        if (fechaValida(this.dia, this.mes, anio)) {
+            this.anio = anio;
+        } 
+    }
+
+    
+    
+    @Override
+   	public int hashCode() {
+   		return Objects.hash(dia, mes, anio);
+   	}
+
 
 	@Override
-	public String toString() {
-		return "Fecha: Dia: " + dia + ", Mes: " + mes + ", Annio: " + annio;
-	}
+    public String toString() {
+        return super.toString() + ":" + dia + ":" + mes + ":" + anio;
+    }
 
+
+    
 }
+
+

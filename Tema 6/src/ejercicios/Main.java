@@ -1,20 +1,27 @@
 package ejercicios;
 
-import java.util.Scanner;
+
 
 public class Main {
 	public static void main(String[] args) {
-		Fecha fecha = new Fecha();
-		Scanner teclado = new Scanner(System.in);
-		System.out.print("Introduce el dia: ");
-		int dia = teclado.nextInt();
-		System.out.print("Introduce el mes: ");
-		int mes = teclado.nextInt();
-		System.out.print("Introduce el año: ");
-		int annio = teclado.nextInt();
+	
+		FechaConTiempo fecha = new FechaConTiempo(12, 11, 1999, 2, 23, 15);
+		FechaConTiempo fecha2 = new FechaConTiempo(12, 11, 1999, 2, 23, 15);
 		
-		fecha.comprobarnumeroDiaMes(dia, mes, annio);
+		System.out.println(fecha);
 		
+		//fecha.incrementarAnio();
+		//fecha.incrementarMes();
+		//fecha.incrementarDia();
+		
+		//fecha.incrementarHora();
+		//fecha.incrementarMinuto();
+		//fecha.incrementarSegundo();
+		
+		System.out.println(fecha);
+		
+		System.out.println(fecha.hashCode() == fecha2.hashCode());
+	
 				
 				
 	}
